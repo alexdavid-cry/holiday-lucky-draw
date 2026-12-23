@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holiday Lucky Draw</title>
+<meta name="description" content="Fill in the card, drop it in the gift box and you’re in the draw. Results on 25 December 2026.">
+<meta property="og:title" content="Holiday Lucky Draw">
+<meta property="og:description" content="Fill in the card, drop it in the gift box and you’re in the draw.">
+<meta name="theme-color" content="#0e4b3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 13h24v17H4z' fill='%23c9202f'/%3E%3Cpath d='M2 8h28v7H2z' fill='%23e0394a'/%3E%3Cpath d='M13 8h6v22h-6z' fill='%23ffc9d2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="garland" aria-hidden="true"></div>
+
+<main>
+  <header class="intro">
+    <h1>Holiday <span>Lucky Draw</span></h1>
+    <p>Fill in the card, drop it in the gift box and you’re in the draw. Results on 25 December 2026.</p>
+  </header>
+
+  <section class="scene" id="scene" aria-label="Giveaway entry">
+    <div class="result" id="result" hidden>
+      <h2 id="done" tabindex="-1">You have entered the giveaway</h2>
+      <p>Results will be declared on 25th of December 2026</p>
+    </div>
+
+    <div class="parcel" id="parcel">
+      <div class="box-inside" aria-hidden="true"></div>
+
+      <form class="card" id="card" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="email-error">
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="link">Instagram post link</label>
+          <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1000" enterkeyhint="go" aria-describedby="link-error link-hint">
+          <p class="error" id="link-error" hidden></p>
+          <p class="hint" id="link-hint">Tap Share, then Copy link.</p>
+        </div>
+        <button type="submit" id="submit">Enter Giveaway</button>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <noscript><p class="error">Please turn on JavaScript to enter.</p></noscript>
+      </form>
+
+      <div class="box-front" aria-hidden="true"></div>
+      <div class="lid" id="lid" aria-hidden="true">
+        <svg class="bow" viewBox="0 0 160 76">
+          <path d="M80 60 52 76l-8-14 32-12zM80 60l28 16 8-14-32-12z" fill="#f3a3b2"/>
+          <path d="M78 54C50 66 8 62 8 36S40 2 78 46zM82 54c28 12 70 8 70-18S120 2 82 46z" fill="#ffc9d2"/>
+          <path d="M74 51C54 56 28 54 28 38s22-16 46 9zM86 51c20 5 46 3 46-13s-22-16-46 9z" fill="#e98497"/>
+          <rect x="67" y="38" width="26" height="26" rx="8" fill="#ffdbe1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Merry Christmas and a happy 2027</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

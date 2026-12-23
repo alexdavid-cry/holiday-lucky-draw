@@ -1,0 +1,220 @@
+:root {
+  --pine: #0e4b3c;
+  --pine-deep: #08352a;
+  --berry: #c9202f;
+  --berry-lit: #e0394a;
+  --berry-deep: #8f1220;
+  --ribbon: #ffc9d2;
+  --gold: #ffc94a;
+  --paper: #fbfcfa;
+  --ink: #15302a;
+  --box: 168px;          /* height of the front of the box */
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html { background: var(--pine); overflow-anchor: none; -webkit-text-size-adjust: 100%; }
+
+/* The page itself is a sheet of wrapping paper */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: #fff;
+  font: 400 1.0625rem/1.5 Figtree, system-ui, sans-serif;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%231a6350' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M48 22 32 46h8L26 68h44L56 46h8zM48 68v10'/%3E%3Ccircle cx='170' cy='58' r='17'/%3E%3Cpath d='M164 41v-6h12v6M154 54l32 8'/%3E%3Cpath d='M60 142v-14M60 170v14M46 156H32M74 156h14M50 146l-9-9M70 166l9 9M70 146l9-9M50 166l-9 9'/%3E%3Cpath d='M154 160h48v32h-48zM178 160v32M178 160c-18 0-18-18-8-18s8 18 8 18-2-18 8-18 10 18-8 18'/%3E%3Cg fill='%2323705b' stroke='none'%3E%3Cpath d='m112 28 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM118 116l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM220 116l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM112 208l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/g%3E%3C/svg%3E") center top;
+}
+
+/* String of lights: the wire, then two sets of bulbs that take turns */
+.garland, .garland::before, .garland::after {
+  height: 52px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='52'%3E%3Cpath d='M0 2q100 44 200 0' fill='none' stroke='%2305241c' stroke-width='3'/%3E%3C/svg%3E") center top repeat-x;
+}
+.garland { position: relative; flex: none; }
+.garland::before, .garland::after { content: ""; position: absolute; inset: 0; animation: twinkle 2.4s ease-in-out infinite alternate; }
+.garland::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='52'%3E%3Cpath d='M22 11h8v6h-8zM122 22h8v6h-8z' fill='%2305241c'/%3E%3Cellipse cx='26' cy='25' rx='7' ry='10' fill='%23ffc94a'/%3E%3Cellipse cx='126' cy='36' rx='7' ry='10' fill='%23ffc9d2'/%3E%3C/svg%3E"); }
+.garland::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='52'%3E%3Cpath d='M72 22h8v6h-8zM172 11h8v6h-8z' fill='%2305241c'/%3E%3Cellipse cx='76' cy='36' rx='7' ry='10' fill='%23f0525f'/%3E%3Cellipse cx='176' cy='25' rx='7' ry='10' fill='%23fff'/%3E%3C/svg%3E"); animation-delay: -2.4s; }
+.is-done .garland::before, .is-done .garland::after { animation-duration: .5s; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .45; } }
+
+main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 26px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+.intro { max-width: 430px; text-align: center; }
+h1 {
+  font: 400 clamp(2.75rem, 13.4vw, 3.6rem)/.98 Shrikhand, Georgia, serif;
+  color: #fff;
+}
+h1 span { display: block; color: var(--gold); white-space: nowrap; }
+.intro p { margin-top: 14px; text-wrap: balance; }
+
+/* ---------- The gift box, with the entry card standing in it ---------- */
+
+.scene { display: grid; width: 100%; max-width: 430px; }
+.scene > * { grid-area: 1 / 1; min-width: 0; }
+
+.parcel {
+  position: relative;
+  align-self: end;
+  padding: 0 24px calc(var(--box) - 22px);
+  transform-origin: 50% 100%;
+}
+.parcel::after { /* shadow on the floor */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -2% -12px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(3 28 21 / .55);
+  filter: blur(8px);
+}
+.scene { isolation: isolate; }
+
+.box-inside {
+  position: absolute;
+  inset: auto 0 calc(var(--box) - 1px);
+  height: 30px;
+  background: linear-gradient(#5f0a15, #3f050d);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+}
+
+.box-front, .lid {
+  --band: linear-gradient(90deg, transparent calc(50% - 22px), var(--ribbon) 0 calc(50% + 14px), #f3a3b2 0 calc(50% + 22px), transparent 0);
+  position: absolute;
+  border-radius: 3px;
+}
+.box-front {
+  z-index: 3;
+  inset: auto 0 0;
+  height: var(--box);
+  background: var(--band), linear-gradient(100deg, var(--berry) 60%, #ad1826);
+  box-shadow: inset 0 3px 0 var(--berry-lit);
+}
+.lid {
+  z-index: 4;
+  inset: auto -8px calc(var(--box) - 24px);
+  height: 58px;
+  background: var(--band), linear-gradient(100deg, var(--berry-lit) 60%, #cf2838);
+  box-shadow: 0 5px 0 rgb(90 6 18 / .45);
+  visibility: hidden;
+}
+.lid.is-on { visibility: visible; }
+.bow { position: absolute; left: 50%; bottom: calc(100% - 8px); width: 150px; margin-left: -75px; }
+
+/* ---------- The card ---------- */
+
+.card, .face {
+  color: var(--ink);
+  background: var(--paper);
+}
+.card {
+  position: relative;
+  z-index: 2;
+  padding: 30px 26px 46px;
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgb(3 28 21 / .4);
+}
+.card::before { /* candy-stripe edge */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 9px;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 12px, #fff 12px 24px, var(--pine) 24px 36px, #fff 36px 48px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.field + .field { margin-top: 14px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; }
+input, button { width: 100%; height: 50px; border-radius: 8px; font: inherit; }
+input {
+  padding: 0 14px;
+  border: 1.5px solid #7d918b;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus-visible { outline: 3px solid var(--pine); outline-offset: 1px; }
+input[aria-invalid="true"] { border-color: var(--berry); }
+.hint { margin-top: 5px; color: #49615a; font-size: .9375rem; }
+.error { margin-top: 5px; color: #b01525; font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+
+button {
+  margin-top: 18px;
+  border: 0;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+button:hover { background: #ac1625; }
+button:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
+button[aria-disabled="true"] { cursor: progress; background: #8b3a43; }
+
+/* ---------- The folded copy of the card used in the animation ---------- */
+
+.letter { position: absolute; z-index: 2; top: 0; left: 24px; right: 24px; perspective: 1300px; }
+.letter-body, .panel { transform-style: preserve-3d; }
+.letter-body { position: relative; height: 100%; }
+.panel { position: absolute; left: 0; right: 0; }
+.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face .card { position: absolute; left: 0; right: 0; box-shadow: none; }
+.face-back {
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
+  transform: rotateX(180deg);
+  background: linear-gradient(#e9efec, #fff);
+  box-shadow: inset 0 0 0 1px #d3deda;
+  font: 400 1.6rem/1.15 Shrikhand, Georgia, serif;
+  color: var(--berry);
+  text-align: center;
+}
+.face-back span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 6px; }
+
+.bit { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--box) + 20px); pointer-events: none; }
+
+/* ---------- You're in ---------- */
+
+.result {
+  position: relative;
+  z-index: 6;
+  align-self: end;
+  margin-bottom: calc(var(--box) + 116px); /* clears the box, lid and bow */
+  text-align: center;
+}
+h2 {
+  font: 400 clamp(2.1rem, 9.6vw, 2.75rem)/1.06 Shrikhand, Georgia, serif;
+  color: var(--gold);
+  text-wrap: balance;
+  outline: 0;
+}
+.result > p { margin-top: 12px; font-size: 1.1875rem; font-weight: 600; text-wrap: balance; }
+
+footer { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); text-align: center; background: var(--pine-deep); }
+
+@media (min-width: 900px) {
+  main { grid-template-columns: 1.1fr 430px; align-items: center; gap: 72px; padding: 24px 40px 56px; }
+  .intro { max-width: none; text-align: left; }
+  h1 { font-size: clamp(4.5rem, 8vw, 6.25rem); }
+  .intro p { max-width: 26em; margin-top: 24px; font-size: 1.25rem; text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland::before, .garland::after { animation: none; }
+}
